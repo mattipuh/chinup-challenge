@@ -74,8 +74,9 @@
       <div class="card hero">
         <div class="date"><button id="prev">‹</button><span>${sel === t ? 'Today · ' : ''}${dfmt(sel)}</span><button id="next">›</button></div>
         <div class="big">${reps}</div><div class="dim">chin-ups</div>
-        <div class="row" style="margin:16px 0 8px"><button data-add="1">+1</button><button data-add="5">+5</button><button data-add="10">+10</button><button data-add="-1">−1</button></div>
-        <input id="set" type="number" inputmode="numeric" min="0" placeholder="Or type the day's total">
+        <button class="pri rep" data-add="1">+1 rep</button>
+        <div class="row" style="margin:12px 0 8px"><button class="ghost" data-add="-1">Undo last rep</button></div>
+        <input id="set" type="number" inputmode="numeric" min="0" placeholder="Fix the day's total (optional)">
       </div>
       <div class="card"><div class="row" style="justify-content:space-between"><span>${n0(st.total)} / ${n0(state.goal)}</span><span class="dim" style="text-align:right">${(st.pct * 100).toFixed(1)}%</span></div>
         <div class="bar"><i style="width:${Math.min(100, st.pct * 100)}%"></i></div>
@@ -84,7 +85,7 @@
     const clampDate = (d) => (L.parse(d) > L.parse(t) ? t : d);
     $('#prev').onclick = () => { sel = L.addDays(sel, -1); render(); };
     $('#next').onclick = () => { sel = clampDate(L.addDays(sel, 1)); render(); };
-    app.querySelectorAll('[data-add]').forEach((b) => (b.onclick = () => setReps(sel, reps + +b.dataset.add)));
+    app.querySelectorAll('[data-add]').forEach((b) => (b.onclick = () => { if (navigator.vibrate) navigator.vibrate(15); setReps(sel, reps + +b.dataset.add); }));
     app.querySelectorAll('[data-d]').forEach((r) => (r.onclick = () => { sel = r.dataset.d; render(); }));
     $('#set').onchange = (e) => e.target.value !== '' && setReps(sel, +e.target.value);
   }

@@ -32,3 +32,4 @@ nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);b
   padding-bottom:env(safe-area-inset-bottom)}
 nav button{flex:1;border-radius:0;background:none;color:var(--dim);padding:18px 0}
 nav button.on{color:var(--acc)}
+button.rep{width:100%;font-size:32px;padding:44px 8px;margin-top:16px;touch-action:manipulation}
