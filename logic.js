@@ -42,6 +42,21 @@
     });
   }
 
-  const api = { parse, addDays, dayNumber, todayStr, stats, series };
+  // Strictly validate an imported backup; returns a clean state or null.
+  const DATE = /^\d{4}-\d{2}-\d{2}$/;
+  function parseBackup(d) {
+    if (!d || typeof d !== 'object' || !d.log || typeof d.log !== 'object') return null;
+    const goal = Math.floor(Number(d.goal)), days = Math.floor(Number(d.days));
+    if (!(goal > 0 && days > 0 && Number.isFinite(goal) && Number.isFinite(days))) return null;
+    if (typeof d.start !== 'string' || !DATE.test(d.start) || isNaN(parse(d.start))) return null;
+    const log = {};
+    for (const [k, v] of Object.entries(d.log)) {
+      if (!DATE.test(k) || !Number.isInteger(v) || v < 0) return null;
+      if (v) log[k] = v;
+    }
+    return { goal, days, start: d.start, log };
+  }
+
+  const api = { parseBackup, parse, addDays, dayNumber, todayStr, stats, series };
   if (typeof module !== 'undefined') module.exports = api; else root.Logic = api;
 })(this);

@@ -57,9 +57,9 @@
       $('#imp').onclick = () => $('#file').click();
       $('#file').onchange = async (e) => {
         try {
-          const d = JSON.parse(await e.target.files[0].text());
-          if (!(d.goal > 0 && d.days > 0 && d.start && d.log && typeof d.log === 'object')) throw 0;
-          state = { goal: d.goal, days: d.days, start: d.start, log: d.log }; save(); tab = 'today'; render();
+          const d = L.parseBackup(JSON.parse(await e.target.files[0].text()));
+          if (!d) throw 0;
+          state = d; save(); tab = 'today'; render();
         } catch { $('#err').textContent = 'That file is not a valid backup.'; }
       };
       $('#wipe').onclick = () => { if (confirm('Erase all chin-up data on this phone?')) { localStorage.removeItem(KEY); state = null; render(); } };

@@ -22,4 +22,9 @@ assert.strictEqual(L.series(window.SEED, '2026-12-12').length, 48);
 assert.strictEqual(L.series(window.SEED, '2026-12-12')[47].cum, 1204);
 assert.strictEqual(L.addDays('2026-12-31', 1), '2027-01-01');
 assert.strictEqual(L.stats({ ...empty, log: { '2026-10-26': 4500 } }, '2026-10-26').done, true);
+// backup import validation
+assert.deepStrictEqual(L.parseBackup(JSON.parse(JSON.stringify(window.SEED))), window.SEED);
+for (const bad of [null, {}, { ...empty, start: '"><img src=x onerror=alert(1)>' }, { ...empty, log: { '2026-10-26': '<b>' } },
+  { ...empty, log: { 'x"><script>': 5 } }, { ...empty, log: { '2026-10-26': -3 } }, { ...empty, goal: 'abc' }, { ...empty, days: 0 }])
+  assert.strictEqual(L.parseBackup(bad), null);
 console.log('all tests passed');
